@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Police Vehicle Structure</title>
+    <style>
+        :root {
+            --philly-blue: #002D62;
+            --philly-yellow: #FDBB30;
+            --dark-black: #0B0C10;
+            --light-bg: #F3F4F6;
+            --white: #FFFFFF;
+            --gray-border: #E5E7EB;
+            --text-muted: #4B5563;
+            
+            /* Status Tag Colors */
+            --bg-marked: #E0F2FE;
+            --text-marked: #0369A1;
+            --bg-unmarked: #F3F4F6;
+            --text-unmarked: #374151;
+            --bg-st: #FEF3C7;
+            --text-st: #B45309;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--dark-black);
+            line-height: 1.5;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1250px;
+            margin: 0 auto;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+            border: 1px solid var(--gray-border);
+        }
+
+        header {
+            background-color: var(--dark-black);
+            color: var(--white);
+            padding: 40px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--philly-blue) 0%, var(--philly-blue) 75%, var(--philly-yellow) 75%, var(--philly-yellow) 100%);
+        }
+
+        .header-title h1 {
+            font-size: 28px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 6px;
+        }
+
+        .header-title p {
+            color: var(--philly-yellow);
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .badge-legend {
+            display: flex;
+            gap: 10px;
+        }
+
+        /* Tabs Navigation */
+        .tabs-nav {
+            display: flex;
+            flex-wrap: wrap;
+            background: var(--philly-blue);
+            padding: 0 15px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            outline: none;
+            color: rgba(255, 255, 255, 0.75);
+            padding: 20px 24px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .tab-btn:hover {
+            color: var(--white);
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+
+        .tab-btn.active {
+            color: var(--dark-black);
+            background-color: var(--philly-yellow);
+            font-weight: 800;
+        }
+
+        /* Tab Content Area */
+        .tab-content {
+            display: none;
+            padding: 40px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Enhanced Policy Container */
+        .policy-container {
+            margin-bottom: 40px;
+        }
+
+        .policy-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: var(--philly-blue);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .policy-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: var(--gray-border);
+        }
+
+        .policy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .policy-card {
+            background: #F9FAFB;
+            border: 1px solid var(--gray-border);
+            border-left: 5px solid var(--philly-blue);
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+        .policy-card.highlight {
+            border-left-color: var(--philly-yellow);
+            background: #FFFDF5;
+        }
+
+        .policy-card h4 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+
+        .policy-card p {
+            font-size: 14px;
+            font-weight: 500;
+            color: #1F2937;
+            line-height: 1.6;
+        }
+
+        /* Condition Glossary Section */
+        .glossary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+            background: #F8FAFC;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid var(--gray-border);
+        }
+
+        .glossary-item {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .glossary-tag {
+            align-self: flex-start;
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            padding: 4px 10px;
+            border-radius: 6px;
+            letter-spacing: 0.5px;
+        }
+
+        .glossary-tag.yellow { background: #FEF3C7; color: #D97706; border: 1px solid #FDE68A; }
+        .glossary-tag.orange { background: #FFEDD5; color: #EA580C; border: 1px solid #FED7AA; }
+        .glossary-tag.blue { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+
+        .glossary-item p {
+            font-size: 14px;
+            color: #374151;
+            line-height: 1.5;
+        }
+
+        /* Grid Layout for Cards */
+        .section-title {
+            font-size: 20px;
+            font-weight: 800;
+            color: var(--dark-black);
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+            gap: 30px;
+        }
+
+        /* Detailed Vehicle Roster Cards */
+        .card {
+            border: 1px solid var(--gray-border);
+            border-radius: 12px;
+            background: var(--white);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .card-header {
+            background-color: #F8FAFC;
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--gray-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-header h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--philly-blue);
+        }
+
+        .card-header.supervisor h3 {
+            color: #B45309;
+        }
+
+        .rank-badge {
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .rank-badge.yellow { background: #FEF3C7; color: #D97706; border: 1px solid #FDE68A; }
+        .rank-badge.orange { background: #FFEDD5; color: #EA580C; border: 1px solid #FED7AA; }
+        .rank-badge.blue { background: #E0F2FE; color: #0369A1; border: 1px solid #BAE6FD; }
+
+        .card-body {
+            padding: 24px;
+            flex-grow: 1;
+        }
+
+        .vehicle-group {
+            margin-bottom: 20px;
+        }
+
+        .vehicle-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .group-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 0.8px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .group-label::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: #F3F4F6;
+        }
+
+        /* Detailed Vehicle Rows */
+        .vehicle-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            background: #F9FAFB;
+            border: 1px solid var(--gray-border);
+            border-radius: 6px;
+            margin-bottom: 6px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .vehicle-row:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Status Tags */
+        .status-tag {
+            font-size: 10px;
+            font-weight: 700;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .status-tag.marked { background: var(--bg-marked); color: var(--text-marked); }
+        .status-tag.unmarked { background: var(--bg-unmarked); color: var(--text-unmarked); }
+        .status-tag.st { background: var(--bg-st); color: var(--text-st); }
+
+        .all-access-banner {
+            background: #EFF6FF;
+            border: 1px dashed #BFDBFE;
+            color: var(--philly-blue);
+            text-align: center;
+            padding: 20px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 950px) {
+            header { flex-direction: column; text-align: center; gap: 20px; }
+            .tabs-nav { flex-direction: column; padding: 10px 0; }
+            .tab-btn { width: 100%; text-align: left; padding: 12px 24px; }
+            .tab-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="header-title">
+            <h1>Vehicle Structure &amp; Fleet Manual</h1>
+            <p>Operational Fleet Classifications</p>
+        </div>
+        <div class="badge-legend">
+            <span class="status-tag marked">Marked (M)</span>
+            <span class="status-tag st">Slick Top (ST)</span>
+            <span class="status-tag unmarked">Unmarked</span>
+        </div>
+    </header>
+
+    <nav class="tabs-nav">
+        <button class="tab-btn active" onclick="openTab(event, 'general')">Policies &amp; Patrols</button>
+        <button class="tab-btn" onclick="openTab(event, 'lspd')">LSPD</button>
+        <button class="tab-btn" onclick="openTab(event, 'svpd')">SVPD</button>
+        <button class="tab-btn" onclick="openTab(event, 'pbpt')">PBPD</button>
+        <button class="tab-btn" onclick="openTab(event, 'jtpd')">JTPD</button>
+        <button class="tab-btn" onclick="openTab(event, 'mbpd')">MBPD</button>
+    </nav>
+
+    <div id="general" class="tab-content active">
+        <div class="policy-container">
+            <h3 class="policy-title">Structure Rules &amp; Directives</h3>
+            <div class="policy-grid">
+                <div class="policy-card">
+                    <h4>Structure Policy 1.0</h4>
+                    <p>All department members can activate the Police Bike cycle deployment asset at any time.</p>
+                </div>
+                <div class="policy-card highlight">
+                    <h4>Structure Policy 1.1</h4>
+                    <p>Any vehicle or livery configuration designated as <strong>"Supervisor"</strong> is strictly restricted to operations by Sergeants and above.</p>
+                </div>
+                <div class="policy-card highlight">
+                    <h4>Structure Policy 1.2</h4>
+                    <p>Vehicles classed under Universal Unmarked classifications are strictly assigned to Sergeants+ and authorized Sub-Divisions.</p>
+                </div>
+                <div class="policy-card">
+                    <h4>Structure Policy 1.3</h4>
+                    <p>During active Limited Vehicle Patrol windows, only designated vehicles are authorized to be spawned/operated on roadways by lowest ranking officers up to maintain operational quality constraints.</p>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="policy-title">Patrol Conditions &amp; Glossary</h3>
+        <div class="glossary-grid">
+            <div class="glossary-item">
+                <span class="glossary-tag yellow">Condition Yellow</span>
+                <p><strong>Level 1 Patrol Restrictions:</strong> Standard deployment phase. Patrol units are confined strictly to core modern support cruisers and utility vehicles to maintain structured server performance layout metrics.</p>
+            </div>
+            <div class="glossary-item">
+                <span class="glossary-tag orange">Condition Orange</span>
+                <p><strong>Level 2 Patrol Restrictions:</strong> Expanded utility phase. Incorporates modern fleet options from Level 1 alongside transport logistics vehicles like the 2018 Ford Transit Van.</p>
+            </div>
+            <div class="glossary-item">
+                <span class="glossary-tag blue">Condition Blue</span>
+                <p><strong>Level 3 Patrol Restrictions (LS AOP ONLY):</strong> Legacy vehicle protocol. Traditional, retro, and specific historical cruisers are restricted strictly to deployment within the Los Santos boundary jurisdiction limits.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">Limited Vehicle Patrol Rosters</h2>
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Level 1 Patrol</h3>
+                    <span class="rank-badge yellow">Condition Yellow</span>
+                </div>
+                <div class="card-body">
+                    <div class="vehicle-group">
+                        <div class="group-label">Authorized Marked Fleet</div>
+                        <div class="vehicle-row"><span>2020 Ford Explorer</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2025 Ford Explorer</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2024 Dodge Durango</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2025 Dodge Durango</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2023 Chevy Tahoe</span> <span class="status-tag marked">M</span></div>
+                    </div>
+                    <div class="vehicle-group">
+                        <div class="group-label">Authorized Unmarked Fleet</div>
+                        <div class="vehicle-row"><span>Department Issued Unmarks Only</span> <span class="status-tag unmarked">UM</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Level 2 Patrol</h3>
+                    <span class="rank-badge orange">Condition Orange</span>
+                </div>
+                <div class="card-body">
+                    <div class="vehicle-group">
+                        <div class="group-label">Authorized Marked Fleet</div>
+                        <div class="vehicle-row"><span>2020 Ford Explorer</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2025 Ford Explorer</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2024 Dodge Durango</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2025 Dodge Durango</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2023 Chevy Tahoe</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2018 Ford Transit Van</span> <span class="status-tag marked">M</span></div>
+                    </div>
+                    <div class="vehicle-group">
+                        <div class="group-label">Authorized Unmarked Fleet</div>
+                        <div class="vehicle-row"><span>Department Issued Unmarks Only</span> <span class="status-tag unmarked">UM</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Level 3 Patrol</h3>
+                    <span class="rank-badge blue">Condition Blue</span>
+                </div>
+                <div class="card-body">
+                    <div class="vehicle-group">
+                        <div class="group-label">Authorized Legacy Marked Fleet</div>
+                        <div class="vehicle-row"><span>2002 Chevy Tahoe</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2006 Ford Crown Victoria</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2008 Dodge Charger</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2009 Chevrolet Tahoe</span> <span class="status-tag marked">M</span></div>
+                        <div class="vehicle-row"><span>2011 Ford Crown Victoria</span> <span class="status-tag marked">M</span></div>
+                    </div>
+                    <div class="vehicle-group">
+                        <div class="group-label">Authorized Unmarked Fleet</div>
+                        <div class="vehicle-row"><span>2011 Ford Crown Victoria Only</span> <span class="status-tag unmarked">UM</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="lspd" class="tab-content">
+        <div class="policy-container">
+            <h3 class="policy-title">Los Santos Police Department Roster</h3>
+            <div class="policy-grid" style="grid-template-columns: 1fr;">
+                <div class="policy-card"><p><strong>Standard Asset Notice:</strong> All active division units hold validation rights to deploy the standard service Police Bike asset under provision rules.</p></div>
+            </div>
+        </div>
+        <div class="grid-container">
+            <div class="card">
+                <div class="card-header"><h3>Police Officer 1</h3><span class="rank-badge tab-btn">PO1</span></div>
+                <div class="card-body">
+                    <div class="vehicle-row"><span>2018 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2018 Ford Taurus</span><span class="status-tag marked">M</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3>Police Officer 2</h3><span class="rank-badge tab-btn">PO2</span></div>
+                <div class="card-body">
+                    <div class="vehicle-row"><span>2018 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2018 Ford Taurus</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2018 Ford Transit Van</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2020 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2020 Chevy Tahoe</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2023 Chevy Tahoe</span><span class="status-tag marked">M</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3>Police Officer 3</h3><span class="rank-badge tab-btn">PO3</span></div>
+                <div class="card-body">
+                    <div class="vehicle-row"><span>2018 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2018 Ford Taurus</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2020 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2020 Chevy Tahoe</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2023 Chevy Tahoe</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2023 Dodge Durango</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2024 Dodge Durango</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2025 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2011 Ford Crown Victoria</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2007 Ford Crown Victoria</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2008 Dodge Charger</span><span class="status-tag marked">M</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3>Senior Police Officer</h3><span class="rank-badge tab-btn">SPO</span></div>
+                <div class="card-body">
+                    <div class="vehicle-row"><span>2018 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2018 Ford Taurus</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2020 Ford Explorer</span><div><span class="status-tag marked">M</span> <span class="status-tag st">ST</span></div></div>
+                    <div class="vehicle-row"><span>2020 Chevy Tahoe</span><div><span class="status-tag marked">M</span> <span class="status-tag st">ST</span></div></div>
+                    <div class="vehicle-row"><span>2023 Chevy Tahoe</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2023 Dodge Durango</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2024 Dodge Durango</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2025 Ford Explorer</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2011 Ford Crown Victoria</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2007 Ford Crown Victoria</span><span class="status-tag marked">M</span></div>
+                    <div class="vehicle-row"><span>2008 Dodge Charger</span><span class="status-tag marked">M</span></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header supervisor"><h3>Sergeant+</h3><span class="rank-badge">CMD</span></div>
+                <div class="card-body"><div class="all-access-banner">All Department Vehicles Authorized</div></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="svpd" class="tab-content">
+        <div class="policy-container">
+            <h3 class="policy-title">Senora Valley Police Department Roster</h3>
+            <div class="policy-grid" style="grid-template-columns: 1fr;">
+                <div class="policy-card"><p><strong>Standard Asset Notice:</strong> All active division units hold validation rights to deploy the standard service Police Bike asset under provision rules.</p></div>
+            </div>
+        </div>
+        <div class="grid-container">
+            <div class="card"><div class="card-header"><h3>Police Officer 1</h3><span class="rank-badge tab-btn">PO1</span></div><div class="card-body"><div class="vehicle-row"><span>2023 Dodge Charger</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 2</h3><span class="rank-badge tab-btn">PO2</span></div><div class="card-body"><div class="vehicle-row"><span>2023 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2023 Ford Explorer</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 3</h3><span class="rank-badge tab-btn">PO3</span></div><div class="card-body"><div class="vehicle-row"><span>2023 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2023 Ford Explorer</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Senior Police Officer</h3><span class="rank-badge tab-btn">SPO</span></div><div class="card-body"><div class="vehicle-row"><span>2023 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2023 Ford Explorer</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header supervisor"><h3>Sergeant+</h3><span class="rank-badge">CMD</span></div><div class="card-body"><div class="all-access-banner">All Department Vehicles Authorized</div></div></div>
+        </div>
+    </div>
+
+    <div id="pbpt" class="tab-content">
+        <div class="policy-container">
+            <h3 class="policy-title">Paleto Bay Police Department Roster</h3>
+            <div class="policy-grid" style="grid-template-columns: 1fr;">
+                <div class="policy-card"><p><strong>Standard Asset Notice:</strong> All active division units hold validation rights to deploy the standard service Police Bike asset under provision rules.</p></div>
+            </div>
+        </div>
+        <div class="grid-container">
+            <div class="card"><div class="card-header"><h3>Police Officer 1</h3><span class="rank-badge tab-btn">PO1</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 2</h3><span class="rank-badge tab-btn">PO2</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2020 Ford Explorer</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2011 Ford Crown Victoria</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 3</h3><span class="rank-badge tab-btn">PO3</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2020 Ford Explorer</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2011 Ford Crown Victoria</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Senior Police Officer</h3><span class="rank-badge tab-btn">SPO</span></div><div class="card-body"><div class="vehicle-row"><span>2023 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2023 Ford Explorer</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2011 Ford Crown Victoria</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header supervisor"><h3>Sergeant+</h3><span class="rank-badge">CMD</span></div><div class="card-body"><div class="all-access-banner">All Department Vehicles Authorized</div></div></div>
+        </div>
+    </div>
+
+    <div id="jtpd" class="tab-content">
+        <div class="policy-container">
+            <h3 class="policy-title">Juniper Township Police Department Roster</h3>
+            <div class="policy-grid" style="grid-template-columns: 1fr;">
+                <div class="policy-card"><p><strong>Standard Asset Notice:</strong> All active division units hold validation rights to deploy the standard service Police Bike asset under provision rules.</p></div>
+            </div>
+        </div>
+        <div class="grid-container">
+            <div class="card"><div class="card-header"><h3>Police Officer 1</h3><span class="rank-badge tab-btn">PO1</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2018 Ford Taurus</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 2</h3><span class="rank-badge tab-btn">PO2</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2018 Ford Taurus</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2018 Ford Explorer</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2020 Chevy Tahoe</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 3</h3><span class="rank-badge tab-btn">PO3</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><div><span class="status-tag marked">M</span> <span class="status-tag st">ST</span></div></div><div class="vehicle-row"><span>2018 Ford Taurus</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2018 Ford Explorer</span><div><span class="status-tag marked">M</span> <span class="status-tag st">ST</span></div></div><div class="vehicle-row"><span>2020 Chevy Tahoe</span><div><span class="status-tag marked">M</span> <span class="status-tag st">ST</span></div></div><div class="vehicle-row"><span>2021 Dodge Durango</span><span class="status-tag unmarked">UM</span></div><div class="vehicle-row"><span>2021 fleet listing</span><div><span class="status-tag marked">M</span> <span class="status-tag st">ST</span></div></div></div></div>
+            <div class="card"><div class="card-header supervisor"><h3>Sergeant+</h3><span class="rank-badge">CMD</span></div><div class="card-body"><div class="all-access-banner">All Department Vehicles Authorized</div></div></div>
+        </div>
+    </div>
+
+    <div id="mbpd" class="tab-content">
+        <div class="policy-container">
+            <h3 class="policy-title">Marina Beach Police Department Roster</h3>
+            <div class="policy-grid" style="grid-template-columns: 1fr;">
+                <div class="policy-card"><p><strong>Standard Asset Notice:</strong> All active division units hold validation rights to deploy the standard service Police Bike asset under provision rules.</p></div>
+            </div>
+        </div>
+        <div class="grid-container">
+            <div class="card"><div class="card-header"><h3>Police Officer 1</h3><span class="rank-badge tab-btn">PO1</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 2</h3><span class="rank-badge tab-btn">PO2</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2020 Ford Explorer</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header"><h3>Police Officer 3</h3><span class="rank-badge tab-btn">PO3</span></div><div class="card-body"><div class="vehicle-row"><span>2018 Dodge Charger</span><span class="status-tag marked">M</span></div><div class="vehicle-row"><span>2020 Ford Explorer</span><span class="status-tag marked">M</span></div></div></div>
+            <div class="card"><div class="card-header supervisor"><h3>Sergeant+</h3><span class="rank-badge">CMD</span></div><div class="card-body"><div class="all-access-banner">All Department Vehicles Authorized</div></div></div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+            tabcontent[i].classList.remove("active");
+        }
+        
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].classList.remove("active");
+        }
+        
+        document.getElementById(tabName).style.display = "block";
+        document.getElementById(tabName).classList.add("active");
+        evt.currentTarget.classList.add("active");
+    }
+</script>
+
+</body>
+</html>
